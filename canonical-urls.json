@@ -1,0 +1,10 @@
+{
+    "spreadsheet" : "https://www.syncfusion.com/spreadsheet-editor-sdk/javascript-spreadsheet-editor",
+    "document-editor" : "https://www.syncfusion.com/docx-editor-sdk/javascript-docx-editor",
+    "pdfviewer" : "https://www.syncfusion.com/pdf-viewer-sdk/javascript-pdf-viewer",
+    "pptx-editor" : "https://www.syncfusion.com/pptx-editor-sdk/javascript-pptx-editor",
+    "pdf" : "https://www.syncfusion.com/document-sdk/javascript-pdf-library",  
+    "excel" : "https://www.syncfusion.com/document-sdk/javascript-excel-library",
+    "powerpoint" : "https://www.syncfusion.com/document-sdk/javascript-powerpoint-library",
+	"word" : "https://www.syncfusion.com/document-sdk/javascript-word-library"
+}

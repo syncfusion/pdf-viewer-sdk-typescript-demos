@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>JavaScript PDF Viewer Programmatic Operations Example - Syncfusion</title>
+	<meta name="description" content="This example explains the Programmatic Operations functionality in the JavaScript PDF Viewer component. Explore it for more details." />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge"> 
+    <meta name="author" content="Syncfusion" />
+    <link rel="canonical" href="https://ej2.syncfusion.com/demos/{{:canonical}}" />
+    <link rel="shortcut icon" href="https://ej2.syncfusion.com/home/favicon.ico" />
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+        w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-WLQL39J');</script>
+    <!-- End Google Tag Manager -->
+    <script type="text/javascript">
+        var themeName = location.hash || 'material';
+        themeName = themeName.replace('#', '');
+        window.ripple = (themeName === "material")
+        document.write('<link href="//cdn.syncfusion.com/ej2/' + themeName + '.css" rel="stylesheet">');
+    </script>
+    <script type="text/javascript">
+        if (/MSIE \d|Trident.*rv:/.test(navigator.userAgent)) {
+            document.write("<script src=\'https://cdnjs.cloudflare.com/ajax/libs/bluebird/3.3.5/bluebird.min.js\'><\/script>");
+        }</script>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="index.css" rel="stylesheet">
+    <style>
+        #loader {
+            color: #008cff;
+            height: 40px;
+            left: 45%;
+            position: absolute;
+            top: 45%;
+            width: 30%;
+        }
+
+        body {
+            touch-action: none;
+        }
+    </style>
+</head>
+
+<body class='e-view ej2-new' aria-busy="true">
+     <!-- Google Tag Manager (noscript) -->
+     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WLQL39J"height="0"width="0"style="display:none;visibility:hidden"></iframe></noscript>
+     <!-- End Google Tag Manager (noscript) -->
+     <div hidden id="sync-analytics" data-queue="EJ2 - JavaScript - Demos"></div>
+    <div class="sample-browser">
+        <div id='sample-header' class="sb-header" role="banner">
+            <div class='sb-header-left sb-left sb-table'>
+                <div class='sb-header-item sb-table-cell'>
+                    <div class="header-logo">
+                        <a href="#" target="" rel="noopener noreferrer">
+                            <a href="https://ej2.syncfusion.com/home/" target="" rel="noopener noreferrer">
+                                <div class="footer-logo"> </div>
+                            </a>
+                    </div>
+
+                </div>
+                <div class="sb-header-splitter sb-download-splitter"></div>
+                <div class='sb-header-item sb-table-cell'>
+                    <div id='sb-header-text' class='e-sb-header-text'>
+
+                        <span class='sb-header-text-left'>Essential JS 2 for JavaScript</span>
+                    </div>
+                </div>
+            </div>
+            <div class='sb-header-right sb-right sb-table'>
+                <div class='sb-header-item sb-table-cell'>
+                    <div class='product-style'>
+                        <div>
+                            <a href="https://www.syncfusion.com/javascript-ui-controls/pdf-viewer">PRODUCT DETAILS</a>
+                        </div>
+                    </div>
+                </div>
+                <div class='sb-header-item sb-table-cell'>
+                    <div class="sb-header-item sb-table-cell sb-download-wrapper">
+                        <a href="https://www.syncfusion.com/downloads/essential-js2" target="_blank">
+                            <button id="download-now" class="sb-download-btn">
+                                <span class="sb-download-text">Download Now</span>
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class='content e-view'>
+            <div class='sample-content'>
+                <div id="sample-bread-crumb" class="sb-bread-crumb">
+                    <div class="sb-custom-item sb-sample-navigation sb-right sb-header-right sb-table-cell">
+                        <div id="prev-sample" class="sb-navigation-prev e-control e-tooltip "
+                            aria-label="previous sample" title="Previous Sample">
+                            <a {{:anchor-prev}} class='{{:disabled-prev}}'><span
+                                    class="sb-icons sb-icon-Previous"></span></a>
+
+                        </div>
+                        <div id="next-sample" class="sb-navigation-next e-control e-tooltip" aria-label="next sample"
+                            title="Next Sample">
+                            <a {{:anchor-next}} class='{{:disabled-next}}'><span
+                                    class="sb-icons sb-icon-Next"></span></a>
+
+                        </div>
+                    </div>
+                    <h2 class="sb-bread-crumb-text">
+                        <div class="category-text bread-ctext"><a href="https://document.syncfusion.com/demos/pdf-viewer/javascript/"><span>PDF Viewer</span></a></div>
+                        <div class="category-seperator sb-icons"> / </div>
+                        <div class="crumb-sample">Programmatic Operations</div>
+                    </h2>
+                </div>
+                <div class="control-content">
+                    <div id="action-description">
+                        <p>
+                            <div class="layout" id="actionDes">
+    <p>This sample demonstrates the creation of various types of annotations in the PDF viewer, including text markup, shapes, measurements, free text, stamps, handwritten signatures, ink, and sticky notes. Additionally, we can customize existing annotations or add new annotations programmatically in the PDF viewer using the provided options. 
+    </p>
+</div>
+                            <a id="details" class="layout" onclick="desDetails()"> More Details...</a>
+                            <script>
+                                function desDetails() {
+                                    var element = document.getElementById('description-section');
+                                    if (element) {
+                                        element.scrollIntoView();
+                                    }
+                                }
+                            </script>
+                        </p>
+                    </div>
+                    <div class='container-fluid'>
+                        <div class="control-section">
+                            <div>
+  <div class="col-lg-9 control-section pdfviewer-control-section">
+    <div class="content-wrapper">
+      <div id="pdfViewer" style="height:calc(100vh - 230px); width:100%; display: block;"></div>
+    </div>
+  </div>
+  <div class="col-lg-3 pv-property-section main-panel d-block">
+    <div class="property-panel-header header-panel sb-content-tab-header" id="pv-property-header">
+      Properties
+      <button class="e-btn e-lib e-flat e-icon-btn" id="resetbutton" click="resetAnnotationProperties()">
+        <span class="e-icons e-refresh e-btn-icon"></span> 
+      </button>
+    </div>
+
+    <!-- property panel staring here -->
+    <div class="pv-property-panel-content">
+      <div class="pdfviewer-text-content"><span>Annotation Type</span> </div>
+      <div class="input-item">
+        <select id="annotationsList">
+          <option value="Highlight">Highlight</option>
+          <option value="Underline">Underline</option>
+          <option value="Strikethrough">Strikethrough</option>
+          <option value="Squiggly">Squiggly</option>
+          <option value="Line">Line</option>
+          <option value="Arrow">Arrow</option>
+          <option value="Rectangle">Rectangle</option>
+          <option value="Circle">Circle</option>
+          <option value="Polygon">Polygon</option>
+          <option value="Distance">Distance</option>
+          <option value="Perimeter">Perimeter</option>
+          <option value="Area">Area</option>
+          <option value="Radius">Radius</option>
+          <option value="Volume">Volume</option>
+          <option value="StickyNotes">Sticky Notes</option>
+          <option value="Ink">Ink</option>
+          <option value="Stamp">Stamp</option>
+          <option value="CustomStamp">Custom Stamp</option>
+          <option value="FreeText">Free Text</option>
+        </select>
+      </div>
+
+      <!-- this is for selection of stamp type annotatoion -->
+      <div class="inner-container" id="stampClickedIStrue" style="display: none;">
+        <div class="pdfviewer-input-title" style="margin-top: 0%;"><span>Stamp Type</span> </div>
+        <div class="input-item">
+          <select id="stampTypeList">
+            <option value="Dynamic">Dynamic</option>
+            <option value="SignHere">Sign Here</option>
+            <option value="StandardBusiness">Standard Business</option>
+          </select>
+        </div>
+        <div class="input-title">
+          <div class="pdfviewer-input-title"><span>Comments</span> </div>
+          <div class="input-item" id="dynamicstampListElement" style="display: none;">
+            <select id="dynamicstampList">
+              <option value="Approved">Approved</option>
+              <option value="Confidential">Confidential</option>
+              <option value="NotApproved">Not Approved</option>
+              <option value="Received">Received</option>
+              <option value="Reviewed">Reviewed</option>
+              <option value="Revised">Revised</option>
+            </select>
+          </div>
+          <div class="input-item" id="signHerestampListElement" style="display: none;">
+            <select id="signHerestampList">
+              <option value="Accepted">Accepted</option>
+              <option value="InitialHere">Initial Here</option>
+              <option value="Rejected">Rejected</option>
+              <option value="SignHere">Sign Here</option>
+              <option value="Witness">Witness</option>
+            </select>
+          </div>
+          <div class="input-item" id="standardBussinessStampListElement" style="display: none;">
+            <select id="standardBussinessStampList">
+              <option value="Approved">Approved</option>
+              <option value="NotApproved">Not Approved</option>
+              <option value="Completed">Completed</option>
+              <option value="Confidential">Confidential</option>
+              <option value="Draft">Draft</option>
+              <option value="ForPublicRelease">For Public Release</option>
+              <option value="InformationOnly">Information Only</option>
+              <option value="NotForPublicRelease">Not For Public Release</option>
+              <option value="PreliminaryResults">Preliminary Results</option>
+              <option value="Void">Void</option>
+              <option value="ForComment">For Comment</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ends here -->
+
+    <!-- uploader need to here -->
+    <div class="pdfviewer-input-title" id="fileUploaderIsTrue" style="display: none;">
+      <div class="control_wrapper">
+
+        <!-- Initialize Uploader -->
+        <div id="dropArea" style="height: auto; overflow: auto">
+          <input type="file" name="Browser" id="fileupload">
+          <span id="drop"> </span> 
+        </div>
+      </div>
+    </div>
+
+    <!--  -->
+    <div class="pdfviewer-input-title"><span>Page Number</span> </div>
+    <div class="input-item">
+      <input id="pageNumber" type="text">
+    </div>
+
+    <!--  -->
+    <div class="pdfviewer-input-title"><span>Settings:</span> </div>
+    <div class="inner-container" style="padding: 0 0 12px 0px;">
+      <table class="inner-table setting-table">
+        <tbody>
+          <tr id="XYRowIstrue" class="table-row">
+            <td class="left-item">
+              <div class="pdfviewer-text-content">
+                <span>X Position</span> 
+                <div class="input-item">
+                  <input id="Xposition" type="text">
+                </div>
+              </div>
+            </td>
+            <td class="right-item">
+              <div class="pdfviewer-text-content">
+                <span>Y Position</span> 
+                <div class="input-item">
+                  <input id="Yposition" type="text">
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr id="heightwidthrowIstrue" class="table-row">
+            <td class="left-item">
+              <div class="pdfviewer-text-content">
+                <span>Width</span> 
+                <div class="input-item">
+                  <input id="width" type="text">
+                </div>
+              </div>
+            </td>
+            <td class="right-item">
+              <div class="pdfviewer-text-content">
+                <span>Height</span> 
+                <div class="input-item">
+                  <input id="height" type="text">
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr id="X1Y1RowIstrue" style="display: none;" class="table-row">
+            <td class="left-item">
+              <div class="pdfviewer-text-content">
+                <span>X1 Position</span> 
+                <div class="input-item">
+                  <input id="X1position" type="text">
+                </div>
+              </div>
+            </td>
+            <td class="right-item">
+              <div class="pdfviewer-text-content">
+                <span>Y1 Position</span> 
+                <div class="input-item">
+                  <input id="Y1position" type="text">
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr id="X2Y2RowIstrue" style="display: none;" class="table-row">
+            <td class="left-item">
+              <div class="pdfviewer-text-content">
+                <span>X2 Position</span> 
+                <div class="input-item">
+                  <input id="X2position" type="text">
+                </div>
+              </div>
+            </td>
+            <td class="right-item">
+              <div class="pdfviewer-text-content">
+                <span>Y2 Position</span> 
+                <div class="input-item">
+                  <input id="Y2position" type="text">
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr style="display: flex;">
+            <td class="left-item">
+              <div class="pdfviewer-text-content">
+                <span>Shape Opacity</span> 
+                <div class="input-item">
+                  <input id="shapeOpacity" type="text">
+                </div>
+              </div>
+            </td>
+            <td class="right-item" id="colorFillerIstrue">
+              <div class="pdfviewer-text-content">
+                <span>Fill Color</span> 
+                <div class="input-item">
+                  <input id="fillColorinput" type="color">
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr id="strokethickenssIstrue" class="table-row">
+            <td class="left-item">
+              <div class="pdfviewer-text-content">
+                <span>Stroke Thickness</span> 
+                <div class="input-item">
+                  <input id="strokeThickenss" type="text">
+                </div>
+              </div>
+            </td>
+            <td class="right-item">
+              <div class="pdfviewer-text-content">
+                <span>Stroke Color</span> 
+                <div class="input-item">
+                  <input id="strokeColorinput" type="color">
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="padding: 12px 12px 0 12px;">
+
+        <!-- Table to display the bounds -->
+        <table id="pdfViewer-coordinate-table" style="width: 100%; display: none; border-collapse: collapse; ">
+
+          <!-- Table rows will be dynamically added here -->
+        </table>
+      </div>
+
+      <!-- Section for the buttons -->
+      <div id="deladdboundsButtonsIstrue" style="display: none;">
+        <div class="button-section" style="padding: 12px 12px 0px 0; border: 0px;">
+          <button id="deletebutton">Delete</button>
+          <button id="addboundsbutton">Add Bounds</button>
+        </div>
+      </div>
+      <div style="padding: 0px 12px 12px 12px; display: none;" id="lineIstrue">
+        <div class="pdfviewer-input-title"><span>Line Head Start</span> </div>
+        <div class="input-item">
+          <select id="lineHeadStartList">
+            <option value="None">None</option>
+            <option value="Arrow">Closed Arrow</option>
+            <option value="OpenArrow">Open Arrow</option>
+            <option value="Square">Square</option>
+            <option value="Diamond">Diamond</option>
+            <option value="Circle">Round</option>
+          </select>
+        </div>
+        <div class="pdfviewer-input-title"><span>Line Head End</span> </div>
+        <div class="input-item">
+          <select id="lineHeadEndList">
+            <option value="None">None</option>
+            <option value="Arrow">Closed Arrow</option>
+            <option value="OpenArrow">Open Arrow</option>
+            <option value="Square">Square</option>
+            <option value="Diamond">Diamond</option>
+            <option value="Circle">Round</option>
+          </select>
+        </div>
+        <div class="pdfviewer-input-title" id="distanceIstrue">
+          <span>Leader Length</span> 
+          <div class="input-item">
+            <input id="leaderLength" type="text">
+          </div>
+        </div>
+      </div>
+
+      <!--  -->
+
+      <!--  -->
+      <div style="padding: 12px 12px 0 12px;">
+        <table id="pdfViewer-coordinate-table" style="width: 100%; display: none; border-collapse: collapse; ">
+        </table>
+      </div>
+      <div id="polygonIstrue" style="display: none;">
+        <div class="button-section" style="padding: 12px 12px 0px 0; border: 0px; ">
+          <button id="vertexdelete">Delete</button>
+          <button id="addVertexButton">Add Vertex</button>
+        </div>
+      </div>
+
+      <!--  -->
+    </div>
+
+    <!-- ink doprdown -->
+    <div style="padding: 0 0 0px 0px; display: none;" id="inkAnnoatationIstrue">
+      <div class="pdfviewer-input-title"><span>Ink Annotation</span> </div>
+      <div class="input-item">
+        <select id="inkAnnoatationList">
+          <option value="Syncfusion">Syncfusion</option>
+          <option value="PdfViewer">PdfViewer</option>
+          <option value="Star">Star</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- strt -->
+    <div class="pdfviewer-input-title" id="freeTextIstrue" style="display: none;"><span>Text Properties:</span> 
+    </div>
+    <div class="inner-container" id="innerfreeTextIstrue" style="display: none;">
+      <div class="pdfviewer-text-content" style="margin-top: 0%;"><span>Default Text</span> </div>
+      <div class="input-item">
+        <input id="defaultText" type="text">
+      </div>
+      <div class="pdfviewer-input-title"><span>Font Family</span> </div>
+      <div class="input-item">
+        <select id="fontFamilyList">
+          <option value="Helvetica">Helvetica</option>
+          <option value="Courier">Courier</option>
+          <option value="Symbol">Symbol</option>
+          <option value="TimesNewRoman">Times New Roman</option>
+        </select>
+      </div>
+      <div class="pdfviewer-input-title"><span>Alignment</span> </div>
+      <div class="input-item">
+        <select id="textAlignmentList">
+          <option value="Center">Center</option>
+          <option value="Right">Right</option>
+          <option value="Left">Left</option>
+          <option value="Justify">Justify</option>
+        </select>
+      </div>
+      <div class="pdfviewer-input-title"><span>Font Style</span> </div>
+      <div class="input-item">
+        <select id="fontStyleList">
+          <option value="None">None</option>
+          <option value="Bold">Bold</option>
+          <option value="Underline">Underline</option>
+          <option value="Italic">Italic</option>
+          <option value="Strikethrough">Strikethrough</option>
+        </select>
+      </div>
+      <div class="pdfviewer-input-title">
+        <table class="inner-table">
+          <tbody>
+            <tr>
+              <td style="width:50%;padding:0;">
+                <span>Font Size</span> 
+                <div class="input-item">
+                  <input id="fontSize" type="text">
+                </div>
+              </td>
+              <td style="padding:0;">
+                <div style="margin-left: 12px;" class="text-content">
+                  <span>Font Color</span> 
+                  <div class="input-item">
+                    <input id="fontColorInput" type="color">
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- end -->
+
+    <!-- sytrta0 -->
+    <div class="pdfviewer-input-title">
+      <table>
+        <tbody>
+          <tr>
+            <td class="check-box-row">
+              <input type="checkbox" id="PrintAnnotation-isTrueCheckbox">
+            </td>
+            <td class="check-box-row"><span>Print Annotation</span> </td>
+          </tr>
+          <tr>
+            <td class="check-box-row">
+              <input type="checkbox" id="LockAnnotation-isTrueCheckbox">
+            </td>
+            <td class="check-box-row"><span>Lock Annotation</span> </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- end -->
+
+    <!-- strt -->
+    <div id="allowinstractionsIstrue" style="display: none;">
+      <div class="pdfviewer-input-title pdfviewer-text-content"><span>Allow Interactions</span> </div>
+      <div class="input-item">
+        <input type="checkbox" id="interactionDropdownTree">
+      </div>
+    </div>
+
+    <!--  -->
+
+    <!-- strat -->
+    <div class="pdfviewer-input-title"><span>Add Comments</span> </div>
+    <div class="pdfviewer-input-title"><span>Author</span> </div>
+    <div class="input-item">
+      <input id="authorName" type="text">
+    </div>
+    <div class="pdfviewer-input-title"><span>Content</span> </div>
+    <div class="input-item">
+      <input id="comment" type="text">
+    </div>
+    <div class="pdfviewer-input-title"><span>Status</span> </div>
+    <div class="input-item">
+      <select id="status">
+        <option value="None">None</option>
+        <option value="Accepted">Accepted</option>
+        <option value="Cancelled">Cancelled</option>
+        <option value="Completed">Completed</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+    </div>
+    <div class="pdfviewer-input-title">
+      <table>
+        <tbody>
+          <tr>
+            <td class="check-box-row">
+              <input type="checkbox" id="replyCheckbox-isTrue">
+            </td>
+            <td class="check-box-row"><span>Reply</span> </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="pdfviewer-input-title" id="repliesList" hidden=""></div>
+      <div class="inner-container replies" id="repliesContainer">
+      </div>
+      <div class="contextmenu-control">
+        <div id="contextMenutarget"></div>
+        <ul id="contextmenu"></ul>
+      </div>
+    </div>
+    <div class="inner-container pdfViewer-checked-Content" style="padding: 10px; display: none;" id="ischeckedReplybox">
+      <div class="pdfviewer-input-title"><span>Author</span> </div>
+      <div class="input-item">
+        <input id="replyAuthorName" type="text">
+      </div>
+      <div class="pdfviewer-input-title"><span>Content</span> </div>
+      <div class="input-item">
+        <input id="replyComment" type="text">
+      </div>
+      <div class="pdfviewer-input-title"><span>Status</span> </div>
+      <div class="input-item">
+        <select id="replyStatus">
+          <option value="None">None</option>
+          <option value="Accepted">Accepted</option>
+          <option value="Cancelled">Cancelled</option>
+          <option value="Completed">Completed</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="button-section" style="padding: 12px 12px 0px 0px; border: 0px;">
+        <button id="addreplyButton">Add Reply</button>
+        <button id="updateReplyButton" style="display: none;">Update Reply</button>
+      </div>
+    </div>
+    <div class="property-panel-footer sb-content-tab-header" style="border-bottom: none;" id="pv-property-footer">
+      <div class="button-section">
+        <button id="updateannotationButton">Update</button>
+        <button id="addAnnotationButton">Add Annotation</button>
+      </div>
+    </div>
+
+    <!-- end -->
+  </div>
+
+  <!-- property panel ending here -->
+</div>
+
+<!-- col-3 ends here -->
+<style>
+  .header-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0px;
+    z-index: 2;
+    background-color: white;
+    border-bottom: 1px solid #D7D7D7;
+    padding-bottom: 5px;
+    margin-bottom: 16px;
+  }
+  
+  .inner-table td {
+    text-wrap: nowrap;
+    padding: 12px 12px 0 12px;
+    width: 50%;
+  }
+  
+  .main-panel {
+    border-left: 1px solid #D7D7D7;
+    height: 700px;
+    overflow-y: scroll;
+    padding-bottom: 0px;
+  }
+  
+  .control_wrapper {
+    max-width: 505px;
+    margin: auto;
+  }
+  
+  #uploadicon {
+    cursor: pointer;
+    top: 5px;
+    left: 20px;
+    position: relative;
+  }
+  
+  .e-file-select-wrap {
+    display: inline-block;
+  }
+  
+  .e-upload {
+    border: none;
+    margin-top: 10px;
+    width: 100%;
+  }
+  
+  #drop {
+    font-size: 14px;
+  }
+  
+  .e-bigger #drop {
+    font-size: 15px;
+  }
+  
+  #dropArea {
+    border: 1px dashed #c3c3cc;
+    position: relative;
+    text-align: center;
+  }
+  
+  #dropArea .e-upload .e-upload-files {
+    text-align: initial;
+    border-top: none;
+  }
+  
+  .e-upload .e-file-select-wrap .e-file-select,
+  .e-upload .e-file-select-wrap .e-file-select .e-uploader {
+    display: inline-block;
+    width: 0;
+  }
+  
+  .input-item {
+    margin-top: 0px;
+  }
+  
+  .inner-container {
+    margin-top: 15px;
+    border: 1px solid rgba(196, 199, 197, 1);
+    padding: 12px;
+  }
+  
+  .inner-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  
+  #pdfViewer-coordinate-table {
+    border-spacing: 0px;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  #pdfViewer-coordinate-table td {
+    border-top: 1px solid rgba(196, 199, 197, 1);
+    border-left: 1px solid rgba(196, 199, 197, 1);
+    border-right: 1px solid rgba(196, 199, 197, 1);
+    border-bottom: 1px solid rgba(196, 199, 197, 1);
+    padding: 5px;
+    font-size: 10px;
+    text-align: center;
+    width: 200px;
+  }
+  
+  .property-panel-footer {
+    padding: 10px 0px 16px 0px;
+    position: sticky;
+    bottom: 0;
+    background-color: white;
+    z-index: 1;
+    border-top: 1px solid #D7D7D7;
+    margin-top: 16px;
+  }
+  
+  .e-pv-table-items {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  
+  .button-section {
+    text-align: center;
+    display: flex;
+    justify-content: end;
+    gap: 12px;
+    margin-top: 5px;
+  }
+  
+  .button-section button {
+    font-size: 12px;
+    padding: 8.2px 16px;
+  }
+  
+  .pdfviewer-input-title .check-box-row {
+    padding: 5px;
+  }
+  
+  .fileuploader {
+    margin-top: 5px;
+  }
+  
+  .table-items {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  /* this styling iss from component.css */
+  
+  .pdfviewer-property-section {
+    padding: 20px 15px;
+  }
+  
+  .pdfviewer-contextmenu-checkbox-label {
+    padding: 10px;
+  }
+  
+  .pdfviewer-control-section {
+    border-right: 1px solid #D7D7D7;
+  }
+  
+  .pdfviewer-property-container {
+    padding-bottom: 30px;
+  }
+  
+  .header-pdfviewer {
+    font-weight: 600;
+    padding: 20px 2px;
+  }
+  
+  .pdfviewer-input-title {
+    margin-top: 12px;
+    font-size: 12px;
+  }
+  
+  .pdfviewer-text-content {
+    font-size: 12px;
+  }
+  
+  .pdfviewer-table-input-title {
+    margin-top: 6px;
+    font-size: 11px;
+  }
+  
+  .reply-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+    padding: 12px;
+  }
+  
+  .replies {
+    overflow-y: scroll;
+    overflow: auto;
+    max-height: 180px;
+    padding: 0px !important;
+    overflow: auto;
+  }
+  
+  .inner-container {
+    margin-top: 15px;
+    border: 1px solid rgba(196, 199, 197, 1);
+    padding: 12px;
+  }
+  
+  .reply-text {
+    width: 100%;
+    font-size: 12px;
+    word-break: break-word;
+  }
+  
+  .more-container {
+    width: min-content;
+  }
+  
+  #contextmenutarget {
+    padding: 10px;
+    position: relative;
+    text-align: justify;
+    color: gray;
+    user-select: none;
+  }
+  
+  .upload-image {
+    width: 80px;
+    height: 80px;
+    margin: 12px;
+    border-radius: 5px;
+    border: 1px solid rgba(196, 199, 197, 1);
+    padding: 4px;
+  }
+  
+  .file-name {
+    font-size: 14px;
+    padding: 0px 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+    width: 90px;
+    white-space: nowrap;
+  }
+  
+  .wrapper {
+    display: flex;
+    align-items: center;
+    border-top: 1px dashed #ccc;
+  }
+  
+  .e-upload {
+    margin: 0px;
+  }
+  
+  .settings-table {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .table-row {
+    display: flex;
+    width: 100%;
+  }
+  
+  .left-item,
+  .right-item {
+    width: 50%;
+  }
+  
+  .reply-main-container {
+    flex-grow: 1;
+  }
+  
+  body.bootstrap5\.3-dark #pv-property-header {
+    background-color: #212529;
+    border-bottom: 1px solid #D7D7D7;
+  }
+  
+  body.bootstrap5\.3-dark #pv-property-footer {
+    background-color: #212529;
+    border-top: 1px solid #D7D7D7;
+  }
+  
+  body.tailwind3-dark #pv-property-header,
+  body.tailwind3-dark #pv-property-footer {
+    background-color: #111827;
+  }
+</style>
+                        </div>
+                    </div>
+                    <div id="description-section">Description</div>
+                    <div id="description">
+                        <p>
+                            
+                    This sample demonstrates adding and customizing various types of annotations in the PDF Viewer programmatically using the addAnnotation and editAnnotation APIs. A property panel lets users pick an annotation type, configure its bounds, appearance, lock state, comments, and replies, then add or update annotations in the PDF document.
+                
+
+                Key Features
+                
+                    Add annotations programmatically using viewer.annotation.addAnnotation
+                    Update selected annotations programmatically using viewer.annotation.editAnnotation
+                    Support for text markup (Highlight, Underline, Strikethrough, Squiggly), shapes (Line, Arrow, Rectangle, Circle, Polygon), and measurements (Distance, Perimeter, Area, Radius, Volume)
+                    Free text, stamp (dynamic, sign here, standard business, custom), ink, and sticky notes annotations
+                    Configure bounds, vertex points, opacity, thickness, fill and stroke colors
+                    Line head styles, leader length, and vertex point management for shape and measurement annotations
+                    Free text font family, alignment, font style, font size, and font color customization
+                    Annotation lock with allowed interactions selection
+                    Comments, status, and replies with edit and delete context menu support
+                
+
+                Documentation Links
+                
+                    Annotation
+                    Text Markup Annotations
+                    Shape Annotations
+                    Measurement Annotations
+                
+
+                More Resources
+                
+                    PDF Viewer API Reference
+                    JavaScript PDF Viewer Overview
+                
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="index.min.js"></script>
+    <script src="../../documents.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+<div class="control-section">
+	<div class="e-share-info-bar" style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background-color:#f3f3f3;margin-bottom:20px;border-bottom:1px solid #e0e0e0;gap:16px;flex-wrap:wrap;">
+		<div style="flex:1;min-width:300px;color:#333;font-size:14px;">
+			Copy and share this demo URL with others to collaborate in real time. The link contains a unique session ID that connects all participants to the same document.
+		</div>
+		<div style="display:flex;gap:12px;align-items:center;">
+			<button id="shareWithFriend" type="button" class="e-share-friend-btn" title="Share with a Friend" aria-label="Share with a Friend" style="padding:8px 16px;background-color:#0078d4;color:white;border:none;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap;">Share with a Friend</button>
+			<button id="copyUrl" type="button" class="e-copy-url-btn" title="Copy URL" aria-label="Copy URL" style="padding:8px 16px;background-color:#0078d4;color:white;border:none;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap;">Copy URL</button>
+		</div>
+		<span id="copyFeedback" aria-live="polite"></span>
+	</div>
+	<div id="pdfViewer"  style="height:calc(100vh - 230px); width:100%;"></div>
+</div>
+
+<div id="action-description">
+	<p>This sample demonstrates how multiple users can collaboratively edit a PDF document in real time. Open this URL in multiple browser windows to see live annotation, form field, and page organization updates.</p>
+</div>
+
+<div id="description">
+	<p>
+		This sample demonstrates the real-time collaborative editing capability of the Syncfusion JavaScript PDF
+		Viewer, which integrates with the <code>@syncfusion/ej2-collaborator</code> package to enable
+		multi-user editing over a WebSocket-based collaboration service. The <code>PdfViewerAdapter</code>
+		provided with this sample acts as a bridge between the viewer, the collaboration client, and the
+		backend collaboration service.
+	</p>
+
+	<p><strong>Key Features</strong></p>
+	<ul>
+		<li><strong>PDF Viewer rendering</strong> - Loads and displays PDF documents with a customized toolbar including
+			open, undo/redo, page navigation, magnification, pan, selection, comment, search, print, and download
+			options.</li>
+		<li><strong>Annotation collaboration</strong> - Multiple users can add, modify, and delete annotations
+			simultaneously, with all changes automatically synchronized across connected participants.</li>
+		<li><strong>Form field value collaboration</strong> - Users can collaboratively update form field values, with
+			any value changes instantly reflected for every connected user.</li>
+		<li><strong>Form designer collaboration</strong> - Users can collaboratively add, modify properties, delete, and
+			update form fields through the built-in Form Designer, fully synchronized in real time.</li>
+		<li><strong>Page organization collaboration</strong> - Users can add, delete, copy, import, and rearrange pages,
+			with structural changes automatically synchronized across all connected users.</li>
+		<li><strong>Shareable session URL</strong> - Provides a "Share with a Friend" button using the Web Share API
+			with a clipboard copy fallback, linking all users to the same collaboration room.</li>
+	</ul>
+
+	<p><strong>Documentation Links</strong></p>
+	<ul>
+		<li><a target="_blank"
+				href="https://help.syncfusion.com/document-processing/pdf/pdf-viewer/javascript-es6/getting-started">Getting
+				Started with JavaScript PDF Viewer</a></li>
+		<li><a target="_blank"
+				href="https://help.syncfusion.com/document-processing/pdf/pdf-viewer/javascript-es6/toolbar-customization/primary-toolbar">Toolbar
+				Customization in React PDF Viewer</a></li>
+	</ul>
+
+	<p><strong>More Resources</strong></p>
+	<ul>
+		<li><a target="_blank"
+				href="https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default">PDF Viewer API
+				Reference</a></li>
+		<li><a target="_blank" href="https://www.syncfusion.com/pdf-viewer-sdk/javascript-pdf-viewer">JavaScript PDF
+				Viewer Overview</a></li>
+	</ul>
+</div>

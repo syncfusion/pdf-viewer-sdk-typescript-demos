@@ -1,0 +1,107 @@
+<div class="col-lg-9 control-section pdfviewer-control-section">
+    <div class="content-wrapper">
+
+        <div id="pdfViewer"  style="height:calc(100vh - 230px); width:100%;">
+        </div>
+    </div>
+</div>
+<div class="col-lg-3 property-section-pdfviewer">
+    <div class="pdfviewer-property-container">
+        <p><b>Properties</b></p>
+    </div>
+    <table style="width:100%;">
+        <tr>
+            <td class='pdfviewer-contextmenu-checkbox-label' id="hide-default-context-menu-label">Hide Default Context
+                Menu</td>
+            <td><input type="checkbox" id="hide-default-context-menu" aria-labelledby="hide-default-context-menu-label">
+            </td>
+        </tr>
+        <tr>
+            <td class='pdfviewer-contextmenu-checkbox-label' id="show-custom-menu-bottom-label">Add Custom option at
+                bottom</td>
+            <td><input type="checkbox" id="show-custom-menu-bottom" aria-labelledby="show-custom-menu-bottom-label">
+            </td>
+        </tr>
+        <tr id="custom-menu-options" style="display: none;">
+            <td colspan="2">
+                <div class="pdfviewer-contextmenu-group">
+                    <label class="pdfviewer-contextmenu-group-label">Annotation Options:</label>
+                    <div id="annotation-menu-select"></div>
+                </div>
+                <div class="pdfviewer-contextmenu-group">
+                    <label class="pdfviewer-contextmenu-group-label">Text Selection Options:</label>
+                    <div id="text-selection-menu-select"></div>
+                </div>
+                <div class="pdfviewer-contextmenu-group">
+                    <label class="pdfviewer-contextmenu-group-label">Form Fields Options:</label>
+                    <div id="form-fields-menu-select" ></div>
+                </div>
+                <button id="apply-menu-btn" type="button">Customize</button>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div id="action-description">
+    <p>Explore how to tailor context menus for PDF pages, annotations, and form fields in this sample.</p>
+</div>
+  <div id="description">
+                <p>
+                    This sample demonstrates the custom context menu capability of the Syncfusion JavaScript PDF Viewer, which
+                    allows developers to extend the right-click menu with custom actions tailored to different selection
+                    contexts. The sample renders a PDF Viewer with a properties panel providing checkboxes to hide the
+                    default context menu and to display custom items at the bottom, along with categorized MultiSelect
+                    dropdowns to configure which custom actions appear for annotations, text selections, and form fields.
+                    When a user right-clicks on selected text, an annotation, or a form field, the appropriate custom menu
+                    items are dynamically shown or hidden based on the current selection and configuration.
+                </p>
+
+                <p><strong>Key Features</strong></p>
+                <ul>
+                    <li><strong>PDF Viewer rendering</strong> - Loads and displays PDF documents with full toolbar, navigation, text selection, text search, annotation, form fields, form designer, and page organizer support.</li>
+                    <li><strong>Custom context menu items</strong> - Adds custom menu items such as Search In Google, Lock Annotation, Unlock Annotation, Add Rectangle, Set Read Only, and Remove Read Only via the <code>addCustomMenu</code> API.</li>
+                    <li><strong>Hide default context menu</strong> - Provides a checkbox option to hide all built-in context menu items and show only the custom items.</li>
+                    <li><strong>Custom items at bottom</strong> - Provides a checkbox option to append custom menu items at the bottom of the default context menu instead of replacing it.</li>
+                    <li><strong>Add rectangle from text selection</strong> - Converts the bounds of the current text selection into a rectangle annotation on the active page.</li>
+                    <li><strong>Lock and unlock annotations</strong> - Toggles the <code>isLock</code> property on selected annotations to prevent or allow further editing.</li>
+                </ul>
+
+                <p><strong>Documentation Links</strong></p>
+                <ul>
+                    <li><a target="_blank" href="https://help.syncfusion.com/document-processing/pdf/pdf-viewer/javascript-es6/getting-started">Getting Started with JavaScript PDF Viewer</a></li>
+                    <li><a target="_blank" href="https://help.syncfusion.com/document-processing/pdf/pdf-viewer/javascript-es6/how-to/custom-context-menu">Customize Context Menu</a></li>
+                </ul>
+
+                <p><strong>More Resources</strong></p>
+                <ul>
+                    <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default">PDF Viewer API Reference</a></li>
+                    <li><a target="_blank" href="https://www.syncfusion.com/pdf-viewer-sdk/javascript-pdf-viewer">JavaScript PDF Viewer Overview</a></li>
+                </ul>
+            </div>
+<style>
+    .property-section-pdfviewer {
+        padding: 20px 15px;
+    }
+
+    .pdfviewer-contextmenu-checkbox-label {
+        padding: 10px;
+    }
+
+    .pdfviewer-control-section {
+        border-right: 1px solid #D7D7D7;
+    }
+
+    .pdfviewer-property-container {
+        padding-bottom: 30px;
+    }
+
+    .pdfviewer-contextmenu-group {
+        padding-bottom: 15px;
+    }
+
+    .pdfviewer-contextmenu-group-label {
+        display: block;
+        font-weight: 600;
+        padding: 0 0 8px 10px;
+    }
+</style>
