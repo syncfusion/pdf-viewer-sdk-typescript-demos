@@ -1,67 +1,46 @@
-var samplesList = [];
 var path = require('path');
+var fs = require('fs');
 var glob = require('glob');
 var webpack = require('webpack');
-var files = glob.sync('./src/**/sample.json', {
-    silent: true
-});
-var fs = require('fs');
-var sampleList;
 
-if (fs.existsSync('./controlWiseSample.json')) {
-    sampleList = JSON.parse(fs.readFileSync('./controlWiseSample.json'));
-}
-
-if (sampleList && sampleList.length) {
-    files = getControlWiseBundle();
-}
-for (var inx = 0; inx < files.length; inx++) {
-    samplesList.push(require(files[inx]));
-}
-
-function getControlWiseBundle() {
-    var bundleList = JSON.parse(fs.readFileSync('./sampleList.json'));
-    var controlWiseBundleList = [];
-    for (var i = 0; i < bundleList.length; i++) {
-        controlWiseBundleList.push('./src/' + bundleList[i] + '/sample.json');
-    }
-    return controlWiseBundleList;
-}
-
-module.exports = webpackConfig({
-    mode : 'development',
-    entry: {
-        'src/common/index.min': './src/common/index'
-    },
-    devtool: false,
-    optimization: {
-        splitChunks: {
-            cacheGroups: {
-                vendor: {
-                    test: /node_modules/,
-                    chunks: 'initial',
-                    name: 'src/common.min',
-                    priority: 10,
-                    enforce: true
-                }
-            }
-        },
-        runtimeChunk: false
-    },
-    output: {
-        path: path.join(__dirname, '/'),
-        filename: '[name].js'
-    }
-});
-
-function webpackConfig(conf) {
-    for (var i = 0; i < samplesList.length; i++) {
-        var dirname = samplesList[i].directory;
-        var samples = samplesList[i].samples;
-        for (var j = 0; samples && j < samples.length; j++) {
-            var entryPoint = 'src/' + dirname + '/' + samples[j].url;
-            conf.entry['src/'+ dirname + '/' +samples[j].url] = './' + entryPoint;
+// One bundle per sample listed in src/**/sample.json, plus the sample-browser shell.
+var entry = { 'src/common/index.min': './shell/common/index.ts' };
+glob.sync('./src/**/sample.json').forEach(function (file) {
+    var info = JSON.parse(fs.readFileSync(file, 'utf8'));
+    info.samples.forEach(function (sample) {
+        var name = 'src/' + info.directory + '/' + sample.url;
+        if (fs.existsSync(path.resolve(__dirname, name + '.ts'))) {
+            entry[name] = './' + name + '.ts';
         }
-    }
-    return conf;
-}
+    });
+});
+
+module.exports = {
+    mode: 'development',
+    devtool: false,
+    entry: entry,
+    output: {
+        path: path.resolve(__dirname, 'dist'),
+        filename: '[name].js',
+        // webpack 4 defaults to md4, which OpenSSL 3 (Node 17+) does not provide
+        hashFunction: 'sha256'
+    },
+    resolve: { extensions: ['.ts', '.js'] },
+    module: {
+        rules: [{
+            test: /\.ts$/,
+            loader: 'ts-loader',
+            exclude: /node_modules/,
+            options: { transpileOnly: true }
+        }]
+    },
+    plugins: [
+        // src/ imports '../common/culture-loader' which is not part of this repo;
+        // provide a no-op implementation from shims/.
+        new webpack.NormalModuleReplacementPlugin(
+            /common[\\/]culture-loader$/,
+            path.resolve(__dirname, 'shims/culture-loader.ts')
+        )
+    ],
+    performance: { hints: false }
+};

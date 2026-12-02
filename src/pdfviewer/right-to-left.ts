@@ -1,4 +1,4 @@
-import { loadCultureFiles } from '../common/culture-loader';
+﻿import { loadCultureFiles } from '../common/culture-loader';
 import { PdfViewer, Toolbar, Magnification, Navigation, LinkAnnotation, BookmarkView,
 ThumbnailView, Print, TextSelection, TextSearch, Annotation, FormFields, FormDesigner, PageOrganizer} from '@syncfusion/ej2-pdfviewer';
 // tslint:disable-next-line:max-line-length
