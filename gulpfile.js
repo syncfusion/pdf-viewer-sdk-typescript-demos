@@ -33,6 +33,12 @@ gulp.task('generate', function (done) {
         info.samples = info.samples.filter(function (s) {
             return fs.existsSync(path.join(path.dirname(f), s.url + '.ts'));
         });
+        // group samples by category (first-appearance order, original order kept within a category)
+        var cats = [];
+        info.samples.forEach(function (s) { if (cats.indexOf(s.category) < 0) { cats.push(s.category); } });
+        info.samples = cats.reduce(function (acc, c) {
+            return acc.concat(info.samples.filter(function (s) { return s.category === c; }));
+        }, []);
         return info;
     });
     controls.sort(function (a, b) {
@@ -111,6 +117,9 @@ gulp.task('assets', gulp.parallel(
     },
     function sampleSources() {
         return gulp.src(['src/**/*.{ts,html,json}', '!src/common/**']).pipe(gulp.dest('dist/src'));
+    },
+    function sampleStaticFiles() {
+        return gulp.src(['src/**/*', '!src/**/*.{ts,html,json}', '!src/common/**'], { nodir: true }).pipe(gulp.dest('dist/src'));
     },
     // "Open in new window" pages (<control>/<sample>/index.html) and the "Edit in StackBlitz" payloads.
     function standalone(done) {

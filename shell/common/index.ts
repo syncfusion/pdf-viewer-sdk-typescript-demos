@@ -1469,7 +1469,7 @@ function renderLeftPaneComponents(): void {
     let controlList: ListView = new ListView(
         {
             dataSource: controlSampleData[initialComponent] || controlSampleData.pdfviewer,
-            fields: { id: 'uid', text: 'name', groupBy: 'order', htmlAttributes: 'data' },
+            fields: { id: 'uid', text: 'name', groupBy: 'category', htmlAttributes: 'data' },
             select: controlSelect,
             template: '<div class="e-text-content ${if(type)}e-icon-wrapper${/if}"> <span class="e-list-text">${name}' +
                 '</span>${if(type === "update")}<span class="e-badge sb-badge e-samplestatus ${type}">Updated</span>' +
